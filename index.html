@@ -1,0 +1,912 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Урок: Условный оператор if в Python</title>
+    <style>
+    :root{
+      --bg:#f7f7f5;
+      --paper:#ffffff;
+      --ink:#2a2a2a;
+      --muted:#6f6f6f;
+      --line:#e3e3df;
+      --line-soft:#ececea;
+      --accent:#54a0b5;
+      --accent-2:#6bb38a;
+      --accent-bg:#f2f8fa;
+      --good-bg:#f2faf4;
+      --good-line:#cfe6d4;
+      --bad-bg:#fff7f7;
+      --bad-line:#ead2d2;
+      --warn-bg:#fffaf0;
+      --warn-line:#efe0bf;
+      --radius:6px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+    a{color:#3f8ea4}
+    button,input,textarea,select{font:inherit}
+
+    .topbar{background:#fff;border-bottom:1px solid var(--line)}
+    .topbar-inner{max-width:1220px;margin:0 auto;padding:18px 24px 14px}
+    .crumbs{font-size:13px;color:#888;margin-bottom:8px}
+    .crumbs span+span:before{content:" / ";color:#b8b8b8;margin:0 4px}
+    .lesson-title{margin:0 0 14px;font-size:30px;line-height:1.25;font-weight:500;color:#333;max-width:980px}
+    .progress-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+    .progress-track{flex:1 1 320px;height:6px;background:#ececec;border-radius:999px;overflow:hidden;min-width:220px}
+    .progress-fill{height:100%;width:0;background:linear-gradient(90deg,#7fc28f,#69aebf);transition:width .25s ease}
+    .progress-meta{display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-size:14px;color:#666}
+    .score-pill{padding:6px 10px;border:1px solid #dfe8eb;background:#f7fbfc;border-radius:4px;color:#4f7f8c;font-weight:600}
+
+    .page{max-width:1220px;margin:0 auto;padding:24px 24px 48px;display:grid;grid-template-columns:280px minmax(0,1fr);gap:28px;align-items:start}
+
+    .stepper{padding:8px 0 0;position:sticky;top:14px}
+    .stepper h2{margin:0 0 14px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#7a7a7a}
+    .step-list{list-style:none;margin:0;padding:0}
+    .step-btn{width:100%;display:flex;align-items:flex-start;gap:12px;padding:10px 8px;margin:0;border:none;background:transparent;cursor:pointer;text-align:left;color:inherit;border-radius:6px}
+    .step-btn:hover{background:#f2f2f0}
+    .step-btn.active{background:#f3f8f9}
+    .step-num{flex:0 0 28px;height:28px;border-radius:50%;border:1px solid #d7d7d3;background:#fff;color:#7a7a7a;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;line-height:1}
+    .step-btn.active .step-num{background:#66a9bc;border-color:#66a9bc;color:#fff}
+    .step-btn.done .step-num{background:#edf7f0;border-color:#b9d8c0;color:#5b9a6a}
+    .step-btn.active .step-name{color:#2f6f84}
+    .step-name{display:block;font-size:15px;line-height:1.35;color:#444}
+    .step-sub{display:block;font-size:12px;color:#8a8a8a;margin-top:2px}
+    .stepper-note{margin-top:18px;padding:14px 10px;border-top:1px solid #e6e6e2;font-size:13px;color:#777}
+    .stepper-note a{color:#3f8ea4}
+
+    .main{min-width:0}
+    .step-card{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:34px 38px 30px;display:none;min-height:560px}
+    .step-card.active{display:block}
+    .step-kicker{font-size:12px;color:#8a8a8a;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
+    .step-card h1{margin:0 0 18px;font-size:38px;line-height:1.2;font-weight:500;color:#333}
+    .step-card h2{margin:0 0 18px;font-size:34px;line-height:1.2;font-weight:500;color:#333}
+    .step-card h3{margin:0 0 10px;font-size:20px;line-height:1.35;font-weight:600;color:#3a3a3a}
+    .step-card p{margin:0 0 16px}
+    .lead{font-size:18px;color:#505050;max-width:920px}
+    .muted{color:var(--muted)}
+    .small{font-size:14px}
+    .icode{font-family:Consolas,ui-monospace,monospace;background:#f3f4f4;padding:1px 5px;border-radius:3px;font-size:.95em}
+
+    .lesson-block{margin:22px 0;padding:20px 0;border-top:1px solid var(--line-soft)}
+    .lesson-block:first-of-type{border-top:none;padding-top:0}
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:18px 0}
+    .plain-list{margin:0;padding-left:22px}
+    .plain-list li{margin:8px 0}
+
+    pre{margin:16px 0;background:#2b2f36;color:#e8edf2;padding:18px 20px;border:1px solid #2b2f36;border-radius:4px;overflow:auto;font-size:15px;line-height:1.7}
+    pre code{color:inherit;background:transparent;padding:0}
+    code{font-family:Consolas,ui-monospace,Menlo,monospace}
+
+    .callout{margin:18px 0;padding:16px 18px;border-radius:4px;border:1px solid #dbe8ec;background:#f6fafb}
+    .callout.amber{background:var(--warn-bg);border-color:var(--warn-line)}
+    .callout.green{background:var(--good-bg);border-color:var(--good-line)}
+    .callout h3{font-size:17px;margin-bottom:6px}
+    .callout p:last-child{margin-bottom:0}
+
+    .task{margin:26px 0;padding:22px 0;border-top:1px solid #e5e5e1}
+    .task-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:14px}
+    .task-title{margin:0;font-size:20px;font-weight:600;color:#333}
+    .task-points{font-size:13px;color:#777;white-space:nowrap;padding-top:4px}
+    .q-block{margin:14px 0 0}
+    .q-text{margin:0 0 12px;font-weight:600;color:#333}
+    .option{display:flex;gap:10px;align-items:flex-start;padding:8px 0;margin:2px 0;cursor:pointer}
+    .option input{margin-top:4px}
+    .option span{display:block}
+    .option.correct span{color:#3f7a4c}
+    .option.wrong span{color:#a24a48}
+    .feedback{margin-top:14px;padding:12px 14px;border-radius:4px;border:1px solid var(--line);background:#fafafa;display:none;font-size:15px}
+    .feedback.show{display:block}
+    .feedback.ok{background:var(--good-bg);border-color:var(--good-line);color:#356a43}
+    .feedback.bad{background:var(--bad-bg);border-color:var(--bad-line);color:#8b3f3d}
+    .feedback.info{background:#f6fafb;border-color:#d8e8ec;color:#456a78}
+
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}
+    .btn{appearance:none;border:1px solid #79b0bf;background:#79b0bf;color:#fff;padding:10px 20px;border-radius:4px;font-size:15px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:42px}
+    .btn:hover{background:#67a2b2;border-color:#67a2b2}
+    .btn.secondary{background:#fff;color:#5a6a70;border-color:#cfd8dc}
+    .btn.secondary:hover{background:#fafafa}
+    .btn.success{background:#74b07f;border-color:#74b07f}
+    .btn.success:hover{background:#66a372;border-color:#66a372}
+    .btn:disabled{opacity:.55;cursor:not-allowed}
+
+    .nav-row{display:flex;justify-content:space-between;gap:12px;margin-top:34px;padding-top:22px;border-top:1px solid #e6e6e2;flex-wrap:wrap}
+    .nav-row .left,.nav-row .right{display:flex;gap:10px;flex-wrap:wrap}
+
+    .sim-grid{display:grid;grid-template-columns:320px 1fr;gap:28px;margin:18px 0}
+    .panel{padding:0}
+    .panel h3{font-size:18px;margin-bottom:12px}
+    .field{margin-bottom:14px}
+    .field label{display:block;font-size:14px;font-weight:600;margin-bottom:6px;color:#555}
+    .field input[type=number], .field input[type=text], .field select, textarea{
+      width:100%;padding:10px 12px;border:1px solid #d4d9dc;border-radius:4px;font-size:15px;background:#fff;color:var(--ink);
+    }
+    .field input:focus, textarea:focus, select:focus{outline:2px solid #deedf1;border-color:#9bc2ce}
+    textarea{min-height:120px;resize:vertical;line-height:1.55}
+    .trace{min-height:150px;background:#fcfcfb;border:1px solid #e5e5e1;border-radius:4px;padding:12px 14px;font-family:Consolas,ui-monospace,monospace;font-size:13px;line-height:1.75}
+    .trace .tline{padding:2px 0;border-bottom:1px dashed #efefed}
+    .trace .tline:last-child{border-bottom:none}
+    .trace .hl{background:#fff8d8}
+    .out{margin-top:10px;background:#2b2f36;color:#e8edf2;border:1px solid #2b2f36;border-radius:4px;padding:12px 14px;min-height:48px;font-family:Consolas,ui-monospace,monospace;font-size:14px;white-space:pre-wrap}
+    .status-line{margin-top:10px;font-size:14px;color:#666}
+
+    .task-select{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0 8px}
+    .task-option{border:1px solid #d8e1e4;background:#fff;border-radius:4px;padding:16px;cursor:pointer;text-align:left}
+    .task-option:hover{border-color:#9bc2ce;background:#fbfdfd}
+    .task-option.active{border-color:#79b0bf;background:#f5fafb;box-shadow:inset 0 0 0 1px #79b0bf}
+    .task-option .to-title{font-weight:700;margin-bottom:6px;color:#37474b}
+    .task-option .to-desc{font-size:14px;color:#666;line-height:1.5}
+    .task-option .to-tag{display:inline-block;margin-top:10px;font-size:12px;color:#6a8088}
+
+    .checklist{list-style:none;padding:0;margin:0}
+    .checklist li{padding:10px 0;border-bottom:1px solid #ececea}
+    .checklist li:last-child{border-bottom:none}
+    .checklist label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+    .checklist input{margin-top:4px;width:17px;height:17px;accent-color:#74b07f}
+    .report-box{background:#fcfcfb;border:1px solid #e5e5e1;border-radius:4px;padding:14px 16px;font-size:14px;white-space:pre-wrap;font-family:Consolas,ui-monospace,monospace;line-height:1.65;max-height:300px;overflow:auto}
+    .kbd{font-family:Consolas,ui-monospace,monospace;background:#f3f4f4;padding:1px 5px;border-radius:3px}
+
+    @media (max-width: 980px){
+      .page{grid-template-columns:1fr;gap:10px}
+      .stepper{position:static;padding-top:0}
+      .sim-grid,.two-col,.task-select{grid-template-columns:1fr}
+      .step-card{min-height:auto;padding:26px 22px}
+    }
+    @media (max-width: 640px){
+      .topbar-inner{padding:16px 16px 12px}
+      .page{padding:16px 16px 36px}
+      .lesson-title{font-size:26px}
+      .step-card h1{font-size:30px}
+      .step-card h2{font-size:28px}
+      .progress-row{align-items:flex-start}
+      .progress-meta{width:100%;justify-content:space-between}
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="crumbs" aria-label="Хлебные крошки">
+        <span>Информатика</span>
+        <span>8 класс</span>
+        <span>Python</span>
+        <span>Условия</span>
+      </div>
+      <h1 class="lesson-title">2.1 Условный оператор <span style="color:#5a9fb1">if</span>: как программа принимает решения</h1>
+      <div class="progress-row">
+        <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="progress-meta">
+          <span id="progressText">Шаг 1 из 6</span>
+          <span id="progressPct">0%</span>
+          <span class="score-pill" id="scorePill">Баллы: 0 / 10</span>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="page">
+    <aside class="stepper" aria-label="Шаги урока">
+      <h2>Содержание</h2>
+      <button class="step-btn active" data-step="1"><span class="step-num">1</span><span class="step-text"><span class="step-name">Введение</span><span class="step-sub">зачем нужны условия</span></span></button>
+      <button class="step-btn" data-step="2"><span class="step-num">2</span><span class="step-text"><span class="step-name">Теория: if / else</span><span class="step-sub">как работает ветвление</span></span></button>
+      <button class="step-btn" data-step="3"><span class="step-num">3</span><span class="step-text"><span class="step-name">Проверка понимания</span><span class="step-sub">3 вопроса</span></span></button>
+      <button class="step-btn" data-step="4"><span class="step-num">4</span><span class="step-text"><span class="step-name">Разбор по шагам</span><span class="step-sub">интерактивный пример</span></span></button>
+      <button class="step-btn" data-step="5"><span class="step-num">5</span><span class="step-text"><span class="step-name">Практическое задание</span><span class="step-sub">выбор уровня</span></span></button>
+      <button class="step-btn" data-step="6"><span class="step-num">6</span><span class="step-text"><span class="step-name">Рефлексия</span><span class="step-sub">итоги и отчёт</span></span></button>
+      <a class="step-btn" href="methodology.html" target="_blank" rel="noopener" style="text-decoration:none;">
+        <span class="step-num" style="border-radius:6px;">i</span>
+        <span class="step-text"><span class="step-name">Методическое описание</span><span class="step-sub">отдельная страница для учителя</span></span>
+      </a>
+      <div class="stepper-note">
+        <div><strong>Формат:</strong> часть на уроке, часть дома.</div>
+        <div style="margin-top:6px">Прогресс сохраняется в этом браузере.</div>
+      </div>
+    </aside>
+
+    <main class="main">
+
+      <!-- STEP 1 -->
+      <section class="step-card active" data-step="1">
+        <div class="step-kicker">Шаг 1 из 6 · введение</div>
+        <h1>Когда программе нужно выбирать</h1>
+        <p class="lead">Обычная программа выполняет команды по порядку. Но в жизни мы часто принимаем решения: <em>если</em> идёт дождь — взять зонт, <em>иначе</em> идти без него. В Python за такие решения отвечает условный оператор <span class="icode">if</span>.</p>
+
+        <div class="two-col">
+          <div class="mini">
+            <h3>После этого урока ты сможешь</h3>
+            <ul>
+              <li>объяснять, как работает <span class="icode">if / else</span>;</li>
+              <li>предсказывать результат программы по условию;</li>
+              <li>написать программу, которая выбирает действие по данным;</li>
+              <li>проверить решение на разных входных данных.</li>
+            </ul>
+          </div>
+          <div class="mini">
+            <h3>Как устроен урок</h3>
+            <ul>
+              <li><span class="tag">В классе</span> шаги 1–4: теория, вопросы, разбор.</li>
+              <li><span class="tag">Дома</span> шаги 5–6: практика и отчёт.</li>
+              <li>Можно возвращаться к шагам в любое время.</li>
+              <li>Баллы за проверочные вопросы видны сверху.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout">
+          <h3>Пример из жизни</h3>
+          <p>«Если возраст 14 лет или больше — можно получить пропуск, иначе — пока рано». Здесь есть <strong>условие</strong> (возраст ≥ 14) и два <strong>варианта действия</strong>. Программа будет работать по той же логике.</p>
+        </div>
+
+        <pre><code>age = 15
+
+if age >= 14:
+    print("Можно получить пропуск")
+else:
+    print("Пока рано")</code></pre>
+        <p class="muted small">Попробуй мысленно заменить <span class="icode">age = 15</span> на <span class="icode">age = 12</span>. Что изменится? На следующем шаге разберём это подробно.</p>
+
+        <div class="nav-row">
+          <div class="left"></div>
+          <div class="right">
+            <button class="btn" data-next="2">Далее: теория →</button>
+          </div>
+        </div>
+      </section>
+      <!-- STEP 2 -->
+      <section class="step-card" data-step="2">
+        <div class="step-kicker">Шаг 2 из 6 · теория</div>
+        <h2>Как работает <span style="color:#3f8699">if / else</span></h2>
+        <p>Условный оператор проверяет условие. Результат проверки — только <span class="icode">True</span> (истина) или <span class="icode">False</span> (ложь). От этого зависит, какой блок кода выполнится.</p>
+
+        <div class="two-col">
+          <div>
+            <pre><code>age = int(input("Возраст: "))
+
+if age >= 14:
+    print("Можно получить пропуск")  # выполнится, если True
+else:
+    print("Пока рано")                # выполнится, если False
+
+print("Проверка завершена")           # выполнится всегда</code></pre>
+          </div>
+          <div class="mini">
+            <h3>Что важно заметить</h3>
+            <ul>
+              <li>После условия стоит двоеточие <span class="icode">:</span></li>
+              <li>Код внутри <span class="icode">if</span> и <span class="icode">else</span> пишется с отступом (4 пробела).</li>
+              <li><span class="icode">=</span> присваивает значение, а <span class="icode">==</span> сравнивает.</li>
+              <li>Строка без отступа после ветвления выполняется в любом случае.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="task">
+          <div class="task-head">
+            <h3 class="task-title">Мини-проверка: найди мысль</h3>
+            <span class="task-points">без баллов</span>
+          </div>
+          <p class="muted" style="margin-bottom:8px">Подумай, прежде чем открыть ответ: что выведет программа выше, если ввести <span class="icode">14</span>?</p>
+          <details>
+            <summary style="cursor:pointer;font-weight:700;color:#3f6f86">Показать ответ</summary>
+            <div class="callout green" style="margin-top:10px">
+              <p style="margin:0">Выведется <strong>«Можно получить пропуск»</strong>, потому что условие <span class="icode">14 >= 14</span> истинно. Число 14 равно 14, значит условие «больше или равно» выполняется.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="callout amber">
+          <h3>Частая ошибка</h3>
+          <p><span class="icode">if age = 14:</span> — ошибка. Один знак <span class="icode">=</span> означает «присвоить». Для сравнения нужен двойной знак: <span class="icode">if age == 14:</span></p>
+        </div>
+
+        <details style="margin:14px 0">
+          <summary style="cursor:pointer;font-weight:700;color:#3f6f86">Если вариантов больше двух: elif</summary>
+          <div style="margin-top:10px">
+            <p>Когда нужно проверить несколько условий по очереди, используют <span class="icode">elif</span> (иначе если). Python проверяет условия сверху вниз и выполняет <strong>только первую</strong> подходящую ветку.</p>
+            <pre><code>score = 78
+
+if score >= 90:
+    print("Отлично")
+elif score >= 70:
+    print("Хорошо")
+else:
+    print("Нужно повторить")</code></pre>
+          </div>
+        </details>
+
+        <p class="small muted">Справочник: <a href="https://docs.python.org/3/tutorial/controlflow.html#if-statements" target="_blank" rel="noopener">документация Python — if statements</a>.</p>
+
+        <div class="nav-row">
+          <div class="left"><button class="btn secondary" data-prev="1">← Назад</button></div>
+          <div class="right"><button class="btn" data-next="3">Далее: проверка понимания →</button></div>
+        </div>
+      </section>
+      <!-- STEP 3 -->
+      <section class="step-card" data-step="3">
+        <div class="step-kicker">Шаг 3 из 6 · проверка понимания</div>
+        <h2>Проверь себя</h2>
+        <p class="muted">Ответь на вопросы. За правильные ответы начисляются баллы (они видны вверху). Можно попробовать ещё раз.</p>
+
+        <div class="task" id="quiz1">
+          <div class="task-head">
+            <h3 class="task-title">Вопрос 1. Когда выполняется блок if?</h3>
+            <span class="task-points">2 балла</span>
+          </div>
+          <label class="option"><input type="radio" name="q1" value="a"><span>Всегда, независимо от условия</span></label>
+          <label class="option"><input type="radio" name="q1" value="b"><span>Только когда условие истинно (<span class="icode">True</span>)</span></label>
+          <label class="option"><input type="radio" name="q1" value="c"><span>Только когда условие ложно (<span class="icode">False</span>)</span></label>
+          <div class="actions">
+            <button class="btn" id="q1check">Проверить</button>
+          </div>
+          <div class="feedback" id="q1fb"></div>
+        </div>
+
+        <div class="task" id="quiz2">
+          <div class="task-head">
+            <h3 class="task-title">Вопрос 2. Какой знак сравнивает два значения на равенство?</h3>
+            <span class="task-points">2 балла</span>
+          </div>
+          <label class="option"><input type="radio" name="q2" value="a"><span><span class="icode">=</span></span></label>
+          <label class="option"><input type="radio" name="q2" value="b"><span><span class="icode">==</span></span></label>
+          <label class="option"><input type="radio" name="q2" value="c"><span><span class="icode">!=</span></span></label>
+          <div class="actions">
+            <button class="btn" id="q2check">Проверить</button>
+          </div>
+          <div class="feedback" id="q2fb"></div>
+        </div>
+
+        <div class="task" id="quiz3">
+          <div class="task-head">
+            <h3 class="task-title">Вопрос 3. Что выведет программа?</h3>
+            <span class="task-points">2 балла</span>
+          </div>
+          <pre><code>number = 0
+
+if number > 0:
+    print("Положительное")
+elif number < 0:
+    print("Отрицательное")
+else:
+    print("Ноль")</code></pre>
+          <label class="option"><input type="radio" name="q3" value="a"><span>Положительное</span></label>
+          <label class="option"><input type="radio" name="q3" value="b"><span>Отрицательное</span></label>
+          <label class="option"><input type="radio" name="q3" value="c"><span>Ноль</span></label>
+          <div class="actions">
+            <button class="btn" id="q3check">Проверить</button>
+          </div>
+          <div class="feedback" id="q3fb"></div>
+        </div>
+
+        <div class="callout info" id="quizSummary" style="display:none">
+          <h3>Итог по вопросам</h3>
+          <p id="quizSummaryText" style="margin:0"></p>
+        </div>
+
+        <div class="nav-row">
+          <div class="left"><button class="btn secondary" data-prev="2">← Назад</button></div>
+          <div class="right"><button class="btn" data-next="4">Далее: разбор по шагам →</button></div>
+        </div>
+      </section>
+      <!-- STEP 4 -->
+      <section class="step-card" data-step="4">
+        <div class="step-kicker">Шаг 4 из 6 · интерактивный разбор</div>
+        <h2>Посмотри, как программа принимает решение</h2>
+        <p class="muted">Измени возраст и порог. Нажми «Выполнить по шагам» и проследи, какую ветку выберет программа и почему.</p>
+
+        <div class="sim-grid">
+          <div class="panel">
+            <h3>Входные данные</h3>
+            <div class="field">
+              <label for="ageInput">Возраст (age)</label>
+              <input type="number" id="ageInput" min="0" max="120" value="15">
+            </div>
+            <div class="field">
+              <label for="limitInput">Порог допуска (limit)</label>
+              <input type="number" id="limitInput" min="0" max="120" value="14">
+            </div>
+            <div class="actions" style="margin-top:8px">
+              <button class="btn" id="runSim">Выполнить по шагам</button>
+              <button class="btn secondary" id="resetSim">Сбросить</button>
+            </div>
+            <div class="callout amber small" style="margin-top:14px">
+              <strong>Задание в паре:</strong> подбери такие значения, чтобы условие было истинным, а потом — ложным. Объясни соседу, какая строка изменила вывод.
+            </div>
+          </div>
+          <div class="panel">
+            <h3>Код</h3>
+            <pre id="simCode" style="margin-top:0"><code>age = 15
+limit = 14
+
+if age >= limit:
+    print("Доступ разрешён")
+else:
+    print("Доступ пока закрыт")
+
+print("Проверка завершена")</code></pre>
+            <h3 style="margin-top:14px">Трассировка</h3>
+            <div class="trace" id="trace"><div class="muted small">Нажми «Выполнить по шагам», чтобы увидеть ход выполнения.</div></div>
+            <h3 style="margin-top:14px">Экран программы</h3>
+            <div class="out" id="simOut">Здесь появится вывод.</div>
+            <div class="status-line" id="simStatus"></div>
+          </div>
+        </div>
+
+        <div class="task">
+          <div class="task-head">
+            <h3 class="task-title">Вопрос по наблюдению</h3>
+            <span class="task-points">2 балла</span>
+          </div>
+          <p class="q-text" id="simQuestion">При каком значении <span class="icode">age</span> (если limit = 14) программа выведет «Доступ пока закрыт»? Выбери верный вариант.</p>
+          <label class="option"><input type="radio" name="q4" value="a"><span>age = 14</span></label>
+          <label class="option"><input type="radio" name="q4" value="b"><span>age = 13</span></label>
+          <label class="option"><input type="radio" name="q4" value="c"><span>age = 20</span></label>
+          <div class="actions">
+            <button class="btn" id="q4check">Проверить</button>
+          </div>
+          <div class="feedback" id="q4fb"></div>
+        </div>
+
+        <div class="nav-row">
+          <div class="left"><button class="btn secondary" data-prev="3">← Назад</button></div>
+          <div class="right"><button class="btn" data-next="5">Далее: практическое задание →</button></div>
+        </div>
+      </section>
+      <!-- STEP 5 -->
+      <section class="step-card" data-step="5">
+        <div class="step-kicker">Шаг 5 из 6 · практическое задание (самостоятельно)</div>
+        <h2>Напиши свою программу</h2>
+        <p class="muted">Выбери уровень. Можно начать с базового или сразу взять более сложный. Все уровни оцениваются по одним критериям — максимум 10 баллов за практику.</p>
+
+        <div class="task-select" id="levelSelect">
+          <button class="task-option" data-level="basic">
+            <div class="to-title">Базовый</div>
+            <div class="to-desc">Одно условие и два исхода. Хорошо для первого самостоятельного решения.</div>
+            <span class="to-tag">if / else</span>
+          </button>
+          <button class="task-option" data-level="medium">
+            <div class="to-title">Уверенный</div>
+            <div class="to-desc">Несколько условий и выбор из 3–4 вариантов.</div>
+            <span class="to-tag">if / elif / else</span>
+          </button>
+          <button class="task-option" data-level="hard">
+            <div class="to-title">Продвинутый</div>
+            <div class="to-desc">Комбинированное условие и проверка некорректного ввода.</div>
+            <span class="to-tag">and / проверка данных</span>
+          </button>
+        </div>
+
+        <div class="task" id="practiceTask">
+          <div class="task-head">
+            <h3 class="task-title" id="taskTitle">Выбери уровень задания</h3>
+            <span class="task-points">до 10 баллов</span>
+          </div>
+          <p id="taskDesc" class="muted">Нажми на карточку уровня выше, чтобы увидеть условие.</p>
+          <div id="taskBody" style="display:none">
+            <div id="taskText"></div>
+
+            <div class="callout" style="margin-top:14px">
+              <h3>Что нужно сделать</h3>
+              <ol style="margin:0;padding-left:20px">
+                <li>Напиши программу в среде Python (IDLE / Thonny) или в <a href="https://www.online-python.com/" target="_blank" rel="noopener">Online Python</a>.</li>
+                <li>Проверь программу на тестах из задания и на одном своём примере.</li>
+                <li>Вставь код и результаты проверок в поля ниже.</li>
+              </ol>
+            </div>
+
+            <div class="callout amber small" id="taskTests"></div>
+
+            <details style="margin:12px 0">
+              <summary style="cursor:pointer;font-weight:700;color:#3f6f86">Подсказка (открой, если застрял)</summary>
+              <div id="taskHint" class="small muted" style="margin-top:10px;padding:10px 0 0;line-height:1.7"></div>
+            </details>
+
+            <div class="two-col">
+              <div class="field">
+                <label for="studentCode">Твой код</label>
+                <textarea id="studentCode" placeholder="# Вставь сюда код программы" style="min-height:220px;font-family:Consolas,ui-monospace,monospace"></textarea>
+              </div>
+              <div class="field">
+                <label for="studentTests">Результаты проверки (тесты)</label>
+                <textarea id="studentTests" placeholder="Пример:&#10;Ввод: -5 → Вывод: На улице мороз&#10;Ввод: 0  → Вывод: Мороза нет&#10;Ввод: 7  → Вывод: Мороза нет" style="min-height:220px"></textarea>
+              </div>
+            </div>
+
+            <div class="actions">
+              <button class="btn secondary" id="savePractice">Сохранить черновик</button>
+              <span class="small muted" id="saveStatus"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout small">
+          <strong>Как будет оцениваться (10 баллов):</strong> программа запускается и даёт верный результат — 4 балла; условие/ветвление выбраны правильно — 2; есть проверка на нескольких данных — 2; есть краткое пояснение/рефлексия — 2.
+        </div>
+
+        <div class="nav-row">
+          <div class="left"><button class="btn secondary" data-prev="4">← Назад</button></div>
+          <div class="right"><button class="btn" data-next="6">Далее: рефлексия и отчёт →</button></div>
+        </div>
+      </section>
+      <!-- STEP 6 -->
+      <section class="step-card" data-step="6">
+        <div class="step-kicker">Шаг 6 из 6 · рефлексия и отчёт</div>
+        <h2>Подведи итог</h2>
+        <p class="muted">Коротко опиши результат своей работы. Потом скачай отчёт и отправь его учителю (в Moodle / в личные сообщения / как договорились).</p>
+
+        <div class="two-col">
+          <div>
+            <div class="field">
+              <label for="studentName">Имя и фамилия</label>
+              <input type="text" id="studentName" placeholder="Например: Иван Петров">
+            </div>
+            <div class="field">
+              <label for="reflection">Что получилось? Что было трудным? Что нужно повторить?</label>
+              <textarea id="reflection" placeholder="Например: Я понял(а), что if проверяет условие и выбирает ветку. Трудно было не забыть двоеточие и отступы. Хочу повторить elif." style="min-height:140px"></textarea>
+            </div>
+            <div class="actions">
+              <button class="btn success" id="downloadReport">Скачать отчёт (.txt)</button>
+              <button class="btn secondary" id="copyReport">Скопировать текст отчёта</button>
+            </div>
+            <div class="small muted" id="copyStatus" style="margin-top:8px"></div>
+          </div>
+          <div>
+            <div class="panel">
+              <h3>Чек-лист перед сдачей</h3>
+              <ul class="checklist" id="checklist">
+                <li><label><input type="checkbox" data-check="theory"> Я прочитал(а) теорию и разобрал(а) пример</label></li>
+                <li><label><input type="checkbox" data-check="quiz"> Я ответил(а) на проверочные вопросы</label></li>
+                <li><label><input type="checkbox" data-check="sim"> Я проверил(а) работу условия в тренажёре</label></li>
+                <li><label><input type="checkbox" data-check="code"> Я написал(а) код и протестировал(а) его</label></li>
+                <li><label><input type="checkbox" data-check="reflect"> Я написал(а) рефлексию и скачал(а) отчёт</label></li>
+              </ul>
+            </div>
+            <div class="callout small" style="margin-top:14px">
+              <strong>Куда отправлять:</strong> загрузи файл отчёта в задание в Moodle (или отправь учителю выбранным способом). Код в этом модуле не запускается автоматически — его проверяет учитель.
+            </div>
+          </div>
+        </div>
+
+        <h3 style="margin-top:22px;font-size:18px">Предпросмотр отчёта</h3>
+        <div class="report-box" id="reportPreview"></div>
+
+        <div class="nav-row">
+          <div class="left"><button class="btn secondary" data-prev="5">← Назад</button></div>
+          <div class="right"><button class="btn" data-next="1">К началу урока</button></div>
+        </div>
+      </section>
+    </main>
+  </div>
+<script>
+(function(){
+  const STORE = 'if-lesson-stepik-v1';
+  const TOTAL_STEPS = 6;
+  const state = {
+    step: 1,
+    done: {1:false,2:false,3:false,4:false,5:false,6:false,7:false},
+    quiz: {q1:null,q2:null,q3:null,q4:null}, // null | 'correct' | 'wrong' | points
+    quizPoints: {q1:0,q2:0,q3:0,q4:0},
+    sim: {age:15, limit:14, ran:false, sawTrue:false, sawFalse:false},
+    level: null,
+    fields: {name:'', code:'', tests:'', reflection:''},
+    checks: {theory:false,quiz:false,sim:false,code:false,reflect:false}
+  };
+
+  function load(){
+    try{
+      const raw = localStorage.getItem(STORE);
+      if(!raw) return;
+      const s = JSON.parse(raw);
+      if(!s) return;
+      if(s.step) state.step = s.step;
+      Object.assign(state.done, s.done||{});
+      Object.assign(state.quiz, s.quiz||{});
+      Object.assign(state.quizPoints, s.quizPoints||{});
+      Object.assign(state.sim, s.sim||{});
+      if(s.level) state.level = s.level;
+      Object.assign(state.fields, s.fields||{});
+      Object.assign(state.checks, s.checks||{});
+    }catch(e){}
+  }
+  function save(){ try{ localStorage.setItem(STORE, JSON.stringify(state)); }catch(e){} }
+  function $(id){ return document.getElementById(id); }
+  function qa(sel){ return Array.from(document.querySelectorAll(sel)); }
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  function totalPoints(){
+    return Object.values(state.quizPoints).reduce((a,b)=>a+(Number(b)||0),0);
+  }
+  function updateTop(){
+    const pct = Math.round(((state.step-1)/(TOTAL_STEPS-1))*100);
+    $('progressText').textContent = 'Шаг ' + state.step + ' из ' + TOTAL_STEPS;
+    $('progressPct').textContent = pct + '%';
+    $('progressFill').style.width = pct + '%';
+    $('scorePill').textContent = 'Баллы: ' + totalPoints() + ' / 10';
+  }
+
+  function showStep(n){
+    n = Math.min(TOTAL_STEPS, Math.max(1, Number(n)||1));
+    state.step = n;
+    qa('.step-card').forEach(c=>c.classList.toggle('active', Number(c.dataset.step)===n));
+    qa('.step-btn').forEach(b=>b.classList.toggle('active', Number(b.dataset.step)===n));
+    updateTop();
+    save();
+    window.scrollTo({top:0, behavior:'smooth'});
+    if(n===6) renderReportPreview();
+  }
+
+  function markDone(n){
+    state.done[n] = true;
+    const btn = qa('.step-btn').find(b=>Number(b.dataset.step)===n);
+    if(btn) btn.classList.add('done');
+    save();
+  }
+  function refreshDone(){
+    qa('.step-btn').forEach(b=>{ b.classList.toggle('done', !!state.done[Number(b.dataset.step)]); });
+  }
+
+  // nav
+  qa('.step-btn').forEach(btn=>btn.addEventListener('click', ()=>showStep(Number(btn.dataset.step))));
+  qa('[data-next]').forEach(btn=>btn.addEventListener('click', ()=>{
+    const from = state.step;
+    markDone(from);
+    showStep(Number(btn.dataset.next));
+  }));
+  qa('[data-prev]').forEach(btn=>btn.addEventListener('click', ()=>showStep(Number(btn.dataset.prev))));
+
+  // Quiz engine
+  function setFeedback(id, type, msg){
+    const el = $(id);
+    el.className = 'feedback show ' + (type||'');
+    el.innerHTML = msg;
+  }
+  function getRadio(name){
+    const r = qa('input[name="'+name+'"]').find(i=>i.checked);
+    return r ? r.value : null;
+  }
+  function markOptions(name, correctVal, chosenVal){
+    qa('input[name="'+name+'"]').forEach(inp=>{
+      const lab = inp.closest('.option');
+      lab.classList.remove('correct','wrong');
+      if(inp.value === correctVal) lab.classList.add('correct');
+      if(chosenVal && inp.value === chosenVal && chosenVal !== correctVal) lab.classList.add('wrong');
+    });
+  }
+  function updateQuizSummary(){
+    const qs = ['q1','q2','q3','q4'];
+    const answered = qs.filter(k=>state.quiz[k] !== null && state.quiz[k] !== undefined).length;
+    if(answered === 0) return;
+    const pts = totalPoints();
+    $('quizSummary').style.display = 'block';
+    $('quizSummaryText').innerHTML = 'Набрано баллов за проверочные вопросы: <strong>' + pts + ' из 10</strong>. ' + (pts >= 8 ? 'Отличная база — можно переходить к практике.' : pts >= 4 ? 'Неплохо. Если были ошибки, вернись к теории и тренажёру.' : 'Стоит ещё раз посмотреть шаги 2 и 4, а потом попробовать снова.');
+  }
+
+  function handleQuiz(name, correct, points, fbId, okMsg, badMsg){
+    const val = getRadio(name);
+    if(!val){ setFeedback(fbId,'bad','Выбери вариант ответа.'); return; }
+    markOptions(name, correct, val);
+    const ok = val === correct;
+    state.quiz[name] = ok ? 'correct' : 'wrong';
+    // award points once
+    if(ok && !state.quizPoints[name]) state.quizPoints[name] = points;
+    if(!ok && state.quizPoints[name] === undefined) state.quizPoints[name] = 0;
+    save();
+    setFeedback(fbId, ok?'ok':'bad', ok ? ('Верно. ' + okMsg) : ('Пока нет. ' + badMsg));
+    updateTop();
+    updateQuizSummary();
+    // mark step 3 done when all 3 answered
+    if(state.quiz.q1 && state.quiz.q2 && state.quiz.q3){ markDone(3); $('q3fb').parentElement && null; }
+  }
+
+  $('q1check').addEventListener('click', ()=>handleQuiz('q1','b',2,'q1fb','Блок <span class="icode">if</span> выполняется только при истинном условии.','Если условие ложно, Python пропускает блок <span class="icode">if</span> и переходит к <span class="icode">else</span> (если он есть).'));
+  $('q2check').addEventListener('click', ()=>handleQuiz('q2','b',2,'q2fb','<span class="icode">==</span> сравнивает значения, а <span class="icode">=</span> присваивает.','Один знак <span class="icode">=</span> — присваивание. Для сравнения используется <span class="icode">==</span>.'));
+  $('q3check').addEventListener('click', ()=>handleQuiz('q3','c',2,'q3fb','0 не больше 0 и не меньше 0, поэтому срабатывает ветка <span class="icode">else</span>.','Проверь условия по порядку: 0 > 0 — ложь, 0 < 0 — ложь, значит остаётся <span class="icode">else</span>.'));
+  $('q4check').addEventListener('click', ()=>{
+    handleQuiz('q4','b',2,'q4fb','13 меньше 14, условие ложно, поэтому выполняется ветка <span class="icode">else</span>.','Нужен случай, когда <span class="icode">age >= 14</span> ложно. 14 и 20 дают истину, а 13 — ложь.');
+    if(state.quiz.q4){ markDone(4); }
+  });
+
+  function restoreQuiz(){ updateQuizSummary(); }
+  // Simulator
+  function simCode(age, limit){
+    $('simCode').innerHTML = '<code>age = ' + esc(age) + '\nlimit = ' + esc(limit) + '\n\nif age &gt;= limit:\n    print("Доступ разрешён")\nelse:\n    print("Доступ пока закрыт")\n\nprint("Проверка завершена")</code>';
+  }
+  function runSim(){
+    let age = parseInt($('ageInput').value,10), limit = parseInt($('limitInput').value,10);
+    if(Number.isNaN(age)) age=0; if(Number.isNaN(limit)) limit=0;
+    age=Math.max(0,Math.min(120,age)); limit=Math.max(0,Math.min(120,limit));
+    $('ageInput').value=age; $('limitInput').value=limit;
+    simCode(age,limit);
+    const ok = age >= limit;
+    const out = ok ? 'Доступ разрешён' : 'Доступ пока закрыт';
+    const lines = [
+      '<div class="tline">1. age = <strong>'+age+'</strong>, limit = <strong>'+limit+'</strong></div>',
+      '<div class="tline">2. Проверяем: <strong>'+age+' &gt;= '+limit+'</strong> → <strong style="color:'+(ok?'#3f8f4a':'#b06b28')+'">'+(ok?'True':'False')+'</strong></div>',
+      ok ? '<div class="tline hl">3. Условие истинно → выполняем ветку <strong>if</strong> и печатаем «Доступ разрешён»</div><div class="tline">4. Ветку <strong>else</strong> пропускаем</div>'
+         : '<div class="tline">3. Условие ложно → ветку <strong>if</strong> пропускаем</div><div class="tline hl">4. Выполняем ветку <strong>else</strong> и печатаем «Доступ пока закрыт»</div>',
+      '<div class="tline">5. Продолжаем после ветвления → печатаем «Проверка завершена»</div>'
+    ];
+    $('trace').innerHTML = lines.join('');
+    $('simOut').textContent = out + '\nПроверка завершена';
+    $('simStatus').innerHTML = '<strong>Вывод:</strong> ' + esc(out) + '. Условие <span class="icode">'+age+' >= '+limit+'</span> — <strong>'+(ok?'истина':'ложь')+'</strong>.';
+    state.sim.age=age; state.sim.limit=limit; state.sim.ran=true;
+    if(ok) state.sim.sawTrue=true; else state.sim.sawFalse=true;
+    if(state.sim.sawTrue && state.sim.sawFalse){ markDone(4); }
+    save();
+  }
+  function resetSim(){
+    $('ageInput').value=15; $('limitInput').value=14;
+    simCode(15,14);
+    $('trace').innerHTML = '<div class="muted small">Нажми «Выполнить по шагам», чтобы увидеть ход выполнения.</div>';
+    $('simOut').textContent='Здесь появится вывод.';
+    $('simStatus').textContent='';
+    state.sim={age:15,limit:14,ran:false,sawTrue:false,sawFalse:false};
+    save();
+  }
+  $('runSim').addEventListener('click',runSim);
+  $('resetSim').addEventListener('click',resetSim);
+  $('ageInput').addEventListener('input',()=>{state.sim.age=$('ageInput').value;save();});
+  $('limitInput').addEventListener('input',()=>{state.sim.limit=$('limitInput').value;save();});
+
+  // Practice tasks
+  const TASKS = {
+    basic: {
+      title:'Задача 1. Погода',
+      desc:'Напиши программу, которая спрашивает температуру воздуха (целое число) и выводит сообщение.',
+      text:'<p>Если температура <strong>меньше 0</strong> — выведи <span class="icode">На улице мороз</span>. Иначе — <span class="icode">Мороза нет</span>.</p>',
+      tests:'<strong>Проверь на данных:</strong> −7 → «На улице мороз»; 0 → «Мороза нет»; 5 → «Мороза нет».',
+      hint:'<span class="icode">t = int(input("Температура: "))</span><br><span class="icode">if t &lt; 0:</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="icode">print("На улице мороз")</span><br><span class="icode">else:</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="icode">print("Мороза нет")</span>'
+    },
+    medium: {
+      title:'Задача 2. Оценка по баллам',
+      desc:'Напиши программу, которая по числу баллов (0–100) определяет оценку.',
+      text:'<p>90 и больше — <span class="icode">Отлично</span>; от 70 до 89 — <span class="icode">Хорошо</span>; от 50 до 69 — <span class="icode">Удовлетворительно</span>; меньше 50 — <span class="icode">Нужно повторить</span>.</p>',
+      tests:'<strong>Проверь на данных:</strong> 95 → «Отлично»; 70 → «Хорошо»; 55 → «Удовлетворительно»; 20 → «Нужно повторить».',
+      hint:'Проверяй условия сверху вниз: <span class="icode">if score &gt;= 90</span>, затем <span class="icode">elif score &gt;= 70</span>, затем <span class="icode">elif score &gt;= 50</span>, иначе <span class="icode">else</span>.'
+    },
+    hard: {
+      title:'Задача 3. Допуск на экскурсию',
+      desc:'Напиши программу, которая решает, можно ли ученику поехать на экскурсию.',
+      text:'<p>Программа спрашивает возраст и наличие согласия родителей (<span class="icode">да/нет</span>).</p><ul style="margin:0 0 0 20px"><li>Возраст 14+ — <span class="icode">Допуск разрешён</span></li><li>Возраст 12–13 и согласие «да» — <span class="icode">Допуск разрешён</span></li><li>Остальные случаи — <span class="icode">Допуск запрещён</span></li><li>Возраст &lt; 0 или &gt; 120 — <span class="icode">Ошибка: некорректный возраст</span></li></ul>',
+      tests:'<strong>Проверь на данных:</strong> 15, нет → «Допуск разрешён»; 13, да → «Допуск разрешён»; 13, нет → «Допуск запрещён»; 11, да → «Допуск запрещён»; −2 → «Ошибка: некорректный возраст».',
+      hint:'Сначала проверь корректность возраста. Затем: <span class="icode">if age &gt;= 14:</span> ... <span class="icode">elif age &gt;= 12 and consent == "да":</span> ... <span class="icode">else:</span> ...'
+    }
+  };
+
+  function renderTask(){
+    qa('.task-option').forEach(b=>b.classList.toggle('active', b.dataset.level===state.level));
+    if(!state.level){
+      $('taskTitle').textContent='Выбери уровень задания';
+      $('taskDesc').textContent='Нажми на карточку уровня выше, чтобы увидеть условие.';
+      $('taskBody').style.display='none';
+      return;
+    }
+    const t=TASKS[state.level];
+    $('taskTitle').textContent=t.title;
+    $('taskDesc').textContent=t.desc;
+    $('taskText').innerHTML=t.text;
+    $('taskTests').innerHTML=t.tests;
+    $('taskHint').innerHTML=t.hint;
+    $('taskBody').style.display='block';
+    $('studentCode').value=state.fields.code||'';
+    $('studentTests').value=state.fields.tests||'';
+    $('saveStatus').textContent='';
+  }
+  qa('.task-option').forEach(b=>b.addEventListener('click',()=>{
+    state.level=b.dataset.level;
+    save(); renderTask();
+  }));
+
+  function autoPracticeDone(){
+    if((state.fields.code||'').trim().length>20 && (state.fields.tests||'').trim().length>10){
+      state.checks.code=true; markDone(5); save();
+    }
+  }
+  ['studentCode','studentTests'].forEach(id=>{
+    $(id).addEventListener('input',()=>{
+      state.fields[id==='studentCode'?'code':'tests']=$(id).value;
+      $('saveStatus').textContent='Черновик сохранён в этом браузере.';
+      autoPracticeDone();
+      save(); renderReportPreview();
+    });
+  });
+  $('savePractice').addEventListener('click',()=>{
+    save(); $('saveStatus').textContent='Сохранено ('+new Date().toLocaleTimeString()+').';
+  });
+
+  // Reflection & checklist & report
+  ['studentName','reflection'].forEach(id=>{
+    $(id).addEventListener('input',()=>{
+      state.fields[id==='studentName'?'name':'reflection']=$(id).value;
+      if(id==='reflection' && $(id).value.trim().length>10) state.checks.reflect=true;
+      save(); renderReportPreview();
+    });
+  });
+
+  qa('#checklist input[type=checkbox]').forEach(cb=>{
+    cb.checked = !!state.checks[cb.dataset.check];
+    cb.addEventListener('change',()=>{ state.checks[cb.dataset.check]=cb.checked; save(); });
+  });
+
+  function pointsText(){ return totalPoints() + ' из 10'; }
+  function buildReport(){
+    const d=new Date();
+    const pad=n=>String(n).padStart(2,'0');
+    const dt=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes());
+    const levelName={basic:'Базовый',medium:'Уверенный',hard:'Продвинутый'}[state.level]||'не выбран';
+    const doneList=Object.entries(state.done).filter(([,v])=>v).map(([k])=>k).join(', ')||'нет';
+    return [
+      'ОТЧЁТ ПО ИНТЕРАКТИВНОМУ УРОКУ',
+      'Тема: Условный оператор if в Python',
+      'Предмет: информатика, 8 класс',
+      'Ученик(ца): '+(state.fields.name||'не указан(а)'),
+      'Дата: '+dt,
+      '',
+      '--- Проверочные вопросы ---',
+      'Набрано: '+pointsText(),
+      '',
+      '--- Выбранный уровень практики ---',
+      levelName,
+      '',
+      '--- Код программы ---',
+      (state.fields.code||'[код не вставлен]'),
+      '',
+      '--- Результаты тестирования ---',
+      (state.fields.tests||'[тесты не описаны]'),
+      '',
+      '--- Рефлексия ---',
+      (state.fields.reflection||'[рефлексия не заполнена]'),
+      '',
+      '--- Отмеченные шаги ---',
+      doneList,
+      '',
+      'Отчёт сформирован в браузере и отправляется учителю вручную (Moodle).'
+    ].join('\n');
+  }
+  function renderReportPreview(){ $('reportPreview').textContent=buildReport(); }
+
+  function downloadReport(){
+    const blob=new Blob([buildReport()],{type:'text/plain;charset=utf-8'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url; a.download='otchet-if-python.txt';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    $('copyStatus').textContent='Отчёт скачан. Не забудь отправить его учителю.';
+  }
+  $('downloadReport').addEventListener('click',downloadReport);
+  $('copyReport').addEventListener('click',async()=>{
+    try{
+      await navigator.clipboard.writeText(buildReport());
+      $('copyStatus').textContent='Текст отчёта скопирован в буфер обмена.';
+    }catch(e){
+      $('copyStatus').textContent='Не удалось скопировать автоматически — выдели текст в предпросмотре и скопируй вручную.';
+    }
+  });
+
+  $('resetAll').addEventListener('click',()=>{
+    if(!confirm('Сбросить прогресс, ответы и черновик на этой странице?')) return;
+    try{ localStorage.removeItem(STORE); }catch(e){}
+    location.reload();
+  });
+
+  // Init
+  load();
+  refreshDone();
+  $('ageInput').value = state.sim.age ?? 15;
+  $('limitInput').value = state.sim.limit ?? 14;
+  simCode($('ageInput').value,$('limitInput').value);
+  if(state.sim.ran) runSim();
+  $('studentName').value=state.fields.name||'';
+  $('reflection').value=state.fields.reflection||'';
+  renderTask();
+  restoreQuiz();
+  renderReportPreview();
+  showStep(state.step||1);
+})();
+</script>
+</body>
+</html>
+
+
+

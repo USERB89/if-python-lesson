@@ -1,0 +1,326 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Методическое описание — урок по Python (if)</title>
+  <style>
+    :root{
+      --bg:#f6f7f9;
+      --surface:#ffffff;
+      --ink:#222;
+      --muted:#6b7280;
+      --line:#e5e7eb;
+      --primary:#4a90a4;
+      --primary-dark:#3a7a8c;
+      --green-bg:#effaf0;
+      --green-border:#bfe3c2;
+      --amber-bg:#fffaf0;
+      --amber-border:#f3dfb8;
+      --soft:#f2f6f8;
+      --radius:10px;
+      --shadow:0 1px 3px rgba(0,0,0,.06), 0 4px 14px rgba(0,0,0,.04);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+    a{color:#2a6f97}
+    .topbar{background:#fff;border-bottom:1px solid var(--line);padding:14px 20px;position:sticky;top:0;z-index:20}
+    .topbar-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .course-label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:700;margin-bottom:2px}
+    .course-title{font-size:20px;font-weight:700;color:#1f2937;margin:0;line-height:1.25}
+    .back-link{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid #ccd5dd;border-radius:8px;background:#fff;color:#3d4a55;text-decoration:none;font-size:14px;font-weight:700}
+    .back-link:hover{background:#f8f9fa}
+    .page{max-width:1100px;margin:0 auto;padding:24px 20px 50px}
+    .hero{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:28px 30px;margin-bottom:20px}
+    .step-kicker{font-size:12px;font-weight:700;color:#6a8a96;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+    h1{margin:0 0 10px;font-size:30px;line-height:1.25;color:#1f2f38}
+    .lead{margin:0;color:#4b5b66;font-size:17px;max-width:860px}
+    .meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+    .meta span{background:#f3f7f9;border:1px solid #dbe7ec;color:#355a6a;padding:7px 12px;border-radius:999px;font-size:13px;font-weight:700}
+    .layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:20px;align-items:start}
+    .toc{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;position:sticky;top:84px}
+    .toc h2{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:4px 6px 12px}
+    .toc a{display:block;padding:9px 10px;border-radius:8px;color:#2f3a45;text-decoration:none;font-size:14px}
+    .toc a:hover{background:#f7f9fa}
+    .toc .n{display:inline-block;width:20px;color:#6a8a96;font-weight:700;margin-right:6px}
+    .content{display:flex;flex-direction:column;gap:18px}
+    .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 28px}
+    .card h2{margin:0 0 12px;font-size:24px;line-height:1.3;color:#1f2f38}
+    .card h3{margin:16px 0 8px;font-size:17px;color:#24343d}
+    .card p{margin:0 0 12px}
+    .card p:last-child{margin-bottom:0}
+    ul,ol{margin:0 0 12px;padding-left:22px}
+    li{margin:6px 0}
+    .muted{color:var(--muted)}
+    .callout{padding:14px 16px;border-radius:8px;border:1px solid #dbe7ec;background:#f5f9fb;margin:14px 0}
+    .callout.green{background:var(--green-bg);border-color:var(--green-border)}
+    .callout.amber{background:var(--amber-bg);border-color:var(--amber-border)}
+    .callout.dark{background:#2b2f36;border-color:#2b2f36;color:#e8edf2}
+    .callout.dark a{color:#9fd3e3}
+    .callout.dark strong{color:#fff}
+    table{width:100%;border-collapse:collapse;margin:10px 0 6px;font-size:15px}
+    th,td{border:1px solid #dbe3ee;padding:10px 12px;vertical-align:top;text-align:left}
+    th{background:#f7f9fb;color:#243b5a}
+    .small{font-size:14px}
+    .icode{background:#f1f4f6;padding:2px 6px;border-radius:5px;font-family:Consolas,ui-monospace,monospace;font-size:.94em}
+    .footer{margin-top:8px;color:var(--muted);font-size:14px;padding:4px 2px}
+    @media (max-width: 920px){.layout{grid-template-columns:1fr}.toc{position:static}}
+    @media (max-width: 640px){.hero,.card{padding:20px 16px}h1{font-size:26px}.card h2{font-size:22px}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <div class="course-label">Информатика · 8 класс · методическое описание</div>
+        <div class="course-title">Урок «Условный оператор if в Python»</div>
+      </div>
+      <a class="back-link" href="index.html">← К уроку</a>
+    </div>
+  </header>
+
+  <div class="page">
+    <div class="hero">
+      <div class="step-kicker">Методическое описание к интерактивному уроку</div>
+      <h1>Как устроен мой урок по теме <span style="color:#3f8699">if</span> в Python</h1>
+      <p class="lead">В этом документе я коротко описал, для кого сделан урок, какие ЭОР использованы, как проходит работа в классе и дома, и чем этот ресурс полезен ученику.</p>
+      <div class="meta">
+        <span>8 класс</span>
+        <span>Информатика</span>
+        <span>Тема: if / else</span>
+        <span>Формат: урок + самостоятельная работа</span>
+      </div>
+    </div>
+
+    <div class="layout">
+      <nav class="toc" aria-label="Содержание">
+        <h2>Содержание</h2>
+        <a href="#s1"><span class="n">1.</span>Целевая группа</a>
+        <a href="#s2"><span class="n">2.</span>Какие ЭОР использованы</a>
+        <a href="#s3"><span class="n">3.</span>Форма работы</a>
+        <a href="#s4"><span class="n">4.</span>Этап в классе</a>
+        <a href="#s5"><span class="n">5.</span>Самостоятельная работа дома</a>
+        <a href="#s6"><span class="n">6.</span>Чем полезен ресурс ученику</a>
+        <a href="#s7"><span class="n">7.</span>Как учитель сопровождает работу</a>
+        <a href="#s8"><span class="n">8.</span>Что входит в ЦОР</a>
+      </nav>
+
+      <main class="content">
+        <section class="card" id="s1">
+          <h2>1. Для кого этот урок</h2>
+          <p>Я ориентировался на <strong>учеников 8 класса</strong> (обычно это 13–14 лет), которые изучают информатику на базовом уровне.</p>
+          <table>
+            <tr><th style="width:32%">Кого считаем целевой группой</th><td>Учащиеся 8 класса общеобразовательной школы.</td></tr>
+            <tr><th>Что ученики уже должны знать</th><td>Что такое переменная, как работает <span class="icode">input()</span> и <span class="icode">print()</span>, какие бывают типы данных (например, числа и строки), и что в Python есть сравнения (<span class="icode">&gt;</span>, <span class="icode">&lt;</span>, <span class="icode">==</span>).</td></tr>
+            <tr><th>Зачем им этот урок</th><td>Тема <span class="icode">if/else</span> нужна, чтобы программа могла выбирать действие по условию. Без этого сложно писать нормальные программы.</td></tr>
+            <tr><th>Особенности группы</th><td>В классе обычно разный уровень: кому-то хватает примера, а кому-то нужно больше подсказок. Поэтому я сделал в уроке и простые вопросы, и задания трёх уровней.</td></tr>
+          </table>
+        </section>
+
+        <section class="card" id="s2">
+          <h2>2. Какие ЭОР я использовал</h2>
+          <p>По заданию нужно было использовать несколько электронных ресурсов. Вот что я выбрал:</p>
+          <table>
+            <tr>
+              <th>Ресурс</th>
+              <th>Что это</th>
+              <th>Зачем нужен на уроке</th>
+            </tr>
+            <tr>
+              <td><strong>Мой интерактивный урок</strong></td>
+              <td>Авторская веб-страница (<a href="index.html">index.html</a>), которую можно открыть в браузере.</td>
+              <td>Это основной ресурс: в нём теория, вопросы с проверкой, пошаговый разбор, практика, рефлексия и отчёт.</td>
+            </tr>
+            <tr>
+              <td><strong>Документация Python</strong></td>
+              <td>Официальный сайт Python: <a href="https://docs.python.org/3/tutorial/controlflow.html#if-statements" target="_blank" rel="noopener">if statements</a>.</td>
+              <td>Нужна как справочник. Если ученик хочет посмотреть точное объяснение или пример посложнее, он может открыть эту страницу.</td>
+            </tr>
+            <tr>
+              <td><strong>Online Python / IDLE / Thonny</strong></td>
+              <td>Среда, где можно запустить код. Например, <a href="https://www.online-python.com/" target="_blank" rel="noopener">online-python.com</a>.</td>
+              <td>В моём уроке код не запускается автоматически, поэтому для практики ученик проверяет программу в отдельной среде.</td>
+            </tr>
+            <tr>
+              <td><strong>Moodle</strong></td>
+              <td>Школьная платформа (можно также использовать другой LMS).</td>
+              <td>Туда ученик сдаёт отчёт, а учитель пишет комментарий и ставит оценку.</td>
+            </tr>
+          </table>
+          <div class="callout small">
+            <strong>Почему так:</strong> основной материал я вынес в свой урок, а внешние сервисы использую только там, где они действительно нужны (справка и запуск кода).
+          </div>
+        </section>
+
+        <section class="card" id="s3">
+          <h2>3. Форма работы</h2>
+          <p>Я выбрал такую форму: <strong>фрагмент урока в классе + самостоятельная работа дома</strong>.</p>
+          <ul>
+            <li><strong>В классе</strong> учитель объясняет тему, ученики проходят первые шаги урока, отвечают на вопросы и вместе разбирают пример.</li>
+            <li><strong>Дома</strong> ученик выбирает задание по уровню, пишет программу, проверяет её и отправляет отчёт.</li>
+            <li>Такой формат удобен, потому что в классе можно разобрать непонятные моменты, а дома спокойно потренироваться самому.</li>
+          </ul>
+        </section>
+        <section class="card" id="s4">
+          <h2>4. Как проходит этап в классе</h2>
+          <p>В классе мы используем первые 4 шага урока. Это занимает примерно <strong>20–25 минут</strong>.</p>
+
+          <h3>Цель этапа</h3>
+          <p>Понять, как работает условный оператор <span class="icode">if/else</span>, и научиться определять, какая ветка выполнится при разных данных.</p>
+
+          <h3>Что делает учитель и что делают ученики</h3>
+          <table>
+            <tr>
+              <th>Шаг и время</th>
+              <th>Действия учителя</th>
+              <th>Действия учеников</th>
+              <th>Что используется</th>
+            </tr>
+            <tr>
+              <td><strong>Шаг 1. Введение</strong><br><span class="muted">2–3 мин</span></td>
+              <td>Открывает урок, задаёт простой вопрос: «Как программа выбирает, что делать?» Показывает пример про возраст/пропуск.</td>
+              <td>Открывают урок, слушают, предлагают свои примеры из жизни (если идёт дождь — взять зонт и т.п.).</td>
+              <td>Шаг 1 интерактивного урока.</td>
+            </tr>
+            <tr>
+              <td><strong>Шаг 2. Теория</strong><br><span class="muted">5 мин</span></td>
+              <td>Объясняет код, показывает, где условие, где <span class="icode">True/False</span>, зачем отступы и почему <span class="icode">==</span> не то же самое, что <span class="icode">=</span>.</td>
+              <td>Читают пример, отвечают на мини-вопрос, задают вопросы.</td>
+              <td>Шаг 2 урока, при желании — документация Python.</td>
+            </tr>
+            <tr>
+              <td><strong>Шаг 3. Проверка понимания</strong><br><span class="muted">5–6 мин</span></td>
+              <td>Просит пройти 3 вопроса. Смотрит, где ошибаются, и быстро объясняет ошибки (чаще всего путают <span class="icode">=</span> и <span class="icode">==</span>).</td>
+              <td>Отвечают на вопросы, нажимают «Проверить», читают пояснения.</td>
+              <td>Шаг 3 урока (автопроверка).</td>
+            </tr>
+            <tr>
+              <td><strong>Шаг 4. Разбор по шагам</strong><br><span class="muted">8–10 мин</span></td>
+              <td>Даёт задание в парах: поставить одно значение, где условие верное, и одно — где неверное. Просит объяснить, почему поменялся вывод.</td>
+              <td>Меняют числа в тренажёре, смотрят трассировку, обсуждают результат в паре, отвечают на вопрос.</td>
+              <td>Шаг 4 урока (интерактивная трассировка).</td>
+            </tr>
+          </table>
+
+          <div class="callout dark">
+            <strong>Что в итоге должен понять ученик:</strong> программа проверяет условие, получает True или False и выполняет нужную ветку.
+          </div>
+        </section>
+
+        <section class="card" id="s5">
+          <h2>5. Как проходит самостоятельная работа дома</h2>
+          <p>Дома ученики работают с шагами 5 и 6. На это нужно примерно <strong>20–30 минут</strong>.</p>
+
+          <h3>Цель этапа</h3>
+          <p>Самостоятельно написать программу с условием, проверить её на нескольких примерах и отправить результат учителю.</p>
+
+          <table>
+            <tr>
+              <th>Что делает ученик</th>
+              <th>Сколько времени</th>
+              <th>Как учитель помогает</th>
+            </tr>
+            <tr>
+              <td>Открывает шаг 5 и выбирает уровень: базовый, уверенный или продвинутый.</td>
+              <td>2 мин</td>
+              <td>Можно заранее подсказать, какой уровень лучше взять.</td>
+            </tr>
+            <tr>
+              <td>Читает условие задачи и смотрит тесты. Если сложно — открывает подсказку.</td>
+              <td>5 мин</td>
+              <td>Подсказка уже есть в уроке, поэтому ученик не остаётся совсем один.</td>
+            </tr>
+            <tr>
+              <td>Пишет код в IDLE/Thonny или Online Python, запускает и проверяет на тестах из задания.</td>
+              <td>10–15 мин</td>
+              <td>Если возникла ошибка, учитель в Moodle помогает вопросами, а не готовым решением.</td>
+            </tr>
+            <tr>
+              <td>Вставляет код и результаты тестов, пишет короткую рефлексию, скачивает отчёт и отправляет в Moodle.</td>
+              <td>5 мин</td>
+              <td>Учитель проверяет отчёт по критериям и даёт обратную связь.</td>
+            </tr>
+          </table>
+
+          <h3>Примерная оценка (10 баллов)</h3>
+          <ul>
+            <li><strong>4 балла</strong> — программа запускается и даёт правильный результат.</li>
+            <li><strong>2 балла</strong> — условие и ветвление записаны верно.</li>
+            <li><strong>2 балла</strong> — есть проверка на нескольких тестах.</li>
+            <li><strong>2 балла</strong> — есть короткое объяснение/рефлексия.</li>
+          </ul>
+          <p class="muted small">Вопросы в уроке и тренажёр нужны для обучения, их не обязательно оценивать отметкой.</p>
+        </section>
+        <section class="card" id="s6">
+          <h2>6. Чем этот ресурс полезен ученику</h2>
+          <ul>
+            <li><strong>Понятно видно, что происходит.</strong> В тренажёре видно, какое условие проверялось и какая ветка сработала. Это легче, чем просто смотреть на код.</li>
+            <li><strong>Можно пробовать без страха.</strong> Вопросы можно пройти заново, числа в тренажёре можно менять сколько угодно.</li>
+            <li><strong>Есть выбор сложности.</strong> Ученик сам выбирает уровень задания: базовый, уверенный или продвинутый.</li>
+            <li><strong>Есть опора.</strong> В уроке есть примеры, пояснения, подсказки и тесты. Это помогает не застрять.</li>
+            <li><strong>Не только написать код, но и проверить.</strong> Ученик тестирует программу на разных данных, а не сдаёт «как получилось».</li>
+            <li><strong>Удобно сдавать работу.</strong> В конце формируется отчёт, который можно скачать и отправить учителю.</li>
+            <li><strong>Урок работает в браузере.</strong> Ничего не нужно устанавливать специально для самого урока.</li>
+          </ul>
+        </section>
+
+        <section class="card" id="s7">
+          <h2>7. Как учитель сопровождает самостоятельную работу</h2>
+          <p>Мне кажется, важно не просто дать ссылку на урок, а немного сопровождать ученика.</p>
+
+          <h3>До работы</h3>
+          <ul>
+            <li>Объяснить, какой шаги нужно сделать и куда отправить отчёт.</li>
+            <li>Сказать, что вопросы и тренажёр — это тренировка, а оценка будет за практику.</li>
+            <li>Проверить, что у всех открывается урок и есть где запускать Python.</li>
+          </ul>
+
+          <h3>Во время работы</h3>
+          <ul>
+            <li>Отвечать на вопросы.</li>
+            <li>Не давать готовый код сразу, а помогать наводящими вопросами: «Что у тебя получается в условии?», «На каком тесте ломается?»</li>
+            <li>Если ученик совсем запутался, посоветовать начать с базового уровня.</li>
+          </ul>
+
+          <h3>После работы</h3>
+          <ul>
+            <li>Проверить отчёты по критериям.</li>
+            <li>Написать короткую обратную связь: что получилось и что исправить.</li>
+            <li>На следующем уроке разобрать частые ошибки (например, отступы или порядок условий).</li>
+          </ul>
+
+          <div class="callout amber small">
+            <strong>Если что-то пошло не так:</strong> нет интернета — можно открыть файл урока локально и писать код в IDLE; нет установки Python — использовать Online Python; ученик сомневается в уровне — начать с базового.
+          </div>
+        </section>
+
+        <section class="card" id="s8">
+          <h2>8. Что входит в мой ЦОР</h2>
+          <p>Мой комплексный ресурс — это не просто текст, а небольшой интерактивный урок из нескольких шагов.</p>
+
+          <table>
+            <tr><th style="width:30%">Что есть в ресурсе</th><th>Для чего это нужно</th></tr>
+            <tr><td>Шаг 1. Введение</td><td>Показать, зачем вообще нужен <span class="icode">if</span>.</td></tr>
+            <tr><td>Шаг 2. Теория</td><td>Объяснить синтаксис и показать пример.</td></tr>
+            <tr><td>Шаг 3. Проверка понимания</td><td>Быстро проверить, понял ли ученик тему.</td></tr>
+            <tr><td>Шаг 4. Разбор по шагам</td><td>Показать, как меняется результат при разных входных данных.</td></tr>
+            <tr><td>Шаг 5. Практика</td><td>Дать задание на выбор и место для кода/тестов.</td></tr>
+            <tr><td>Шаг 6. Рефлексия и отчёт</td><td>Помочь ученику подвести итог и отправить работу.</td></tr>
+            <tr><td>Отдельная страница с методикой</td><td>Показать учителю, как использовать этот ресурс.</td></tr>
+          </table>
+
+          <div class="callout dark">
+            <strong>Ссылка на урок:</strong> <a href="index.html">index.html</a><br>
+            <strong>Ссылка на методическое описание:</strong> <a href="methodology.html">methodology.html</a>
+          </div>
+
+        </section>
+
+        <div class="footer">
+          Автор: Баракат Р.А.
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
